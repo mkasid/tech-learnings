@@ -1,0 +1,16 @@
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Java 21.0.5
+User asks: Why was my card declined?
+
+[ContextAdvisor  order 10] before: adding account context
+[AuditAdvisor    order 20] before: request seen
+[AuditAdvisor    order 20] chain order: Tool Calling Advisor(-2147483348) -> ContextAdvisor(10) -> AuditAdvisor(20) -> call(2147483647)
+  [StubChatModel] prompt received:
+    SYSTEM: Account tier: gold. Answer for a support agent.
+    USER: Why was my card declined?
+[AuditAdvisor    order 20] after: response seen
+[ContextAdvisor  order 10] after: response passes back unchanged
+
+Final answer: stub answer
