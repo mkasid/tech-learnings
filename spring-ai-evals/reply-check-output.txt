@@ -1,0 +1,5 @@
+judge replies "YES"                            relevancy=PASS  facts=PASS
+judge replies "yes"                            relevancy=PASS  facts=PASS
+judge replies "  YES  "                        relevancy=PASS  facts=PASS
+judge replies "YES."                           relevancy=FAIL  facts=FAIL
+judge replies "Yes, the claim is supported."   relevancy=FAIL  facts=FAIL

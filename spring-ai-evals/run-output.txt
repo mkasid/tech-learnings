@@ -1,0 +1,29 @@
+Spring AI 2.1.0 eval suite | Java 21.0.5
+Answers: canned per prompt version (no real model)
+Judge:   ScriptedJudgeChatModel, a scripted rule (not a real model)
+Rule:    reply NO if the answer states a number that is not in the context, otherwise YES
+Bar:     4/4 cases must pass all 3 checks
+
+Version A (current prompt)
+  returns   relevancy=PASS (score 1.0)  facts=PASS (score 0.0)  keyFact=PASS  -> PASS
+            answer: "You can return unused items within 30 days of delivery for a full refund."
+  warranty  relevancy=PASS (score 1.0)  facts=PASS (score 0.0)  keyFact=PASS  -> PASS
+            answer: "Every product comes with a 2 year warranty against manufacturing defects."
+  delivery  relevancy=PASS (score 1.0)  facts=PASS (score 0.0)  keyFact=PASS  -> PASS
+            answer: "Standard orders arrive in 3 to 5 business days."
+  password  relevancy=PASS (score 1.0)  facts=PASS (score 0.0)  keyFact=PASS  -> PASS
+            answer: "The reset link we email you works for 15 minutes."
+  Version A: 4/4 cases passed, bar 4/4 -> suite PASS
+
+Version B (changed prompt)
+  returns   relevancy=FAIL (score 0.0)  facts=FAIL (score 0.0)  keyFact=FAIL  -> FAIL
+            answer: "No rush at all! You have 90 days to send anything back."
+  warranty  relevancy=FAIL (score 0.0)  facts=FAIL (score 0.0)  keyFact=FAIL  -> FAIL
+            answer: "Relax, everything we sell is covered by a 10 year warranty."
+  delivery  relevancy=FAIL (score 0.0)  facts=FAIL (score 0.0)  keyFact=FAIL  -> FAIL
+            answer: "Great news, most orders arrive in 1 to 2 days!"
+  password  relevancy=PASS (score 1.0)  facts=PASS (score 0.0)  keyFact=PASS  -> PASS
+            answer: "Happy to help! Just use the link we email you within 15 minutes."
+  Version B: 1/4 cases passed, bar 4/4 -> suite FAIL  (failed: returns, warranty, delivery)
+
+Regression caught: version B fails the bar that version A passed.
