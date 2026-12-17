@@ -1,0 +1,16 @@
+CUSTOMER ASKED:       What is the status of booking BK-1042?
+TOOLS OFFERED:        findBooking - Look up a booking by its reference number and return its status
+MODEL REQUESTED TOOL: findBooking {"bookingRef":"BK-1042"}
+JAVA TOOL RAN:        findBooking("null")
+                      returned "Invalid booking reference: null. Expected the format BK-1234."
+MODEL GOT RESULT:     findBooking -> "Invalid booking reference: null. Expected the format BK-1234."
+FINAL ANSWER:         Invalid booking reference: null. Expected the format BK-1234.. I can't see a status for it, so please check the reference.
+
+CUSTOMER ASKED:       What is the status of booking BK-9999?
+TOOLS OFFERED:        findBooking - Look up a booking by its reference number and return its status
+MODEL REQUESTED TOOL: findBooking {"bookingRef":"BK-9999"}
+JAVA TOOL RAN:        findBooking("null")
+                      returned "Invalid booking reference: null. Expected the format BK-1234."
+MODEL GOT RESULT:     findBooking -> "Invalid booking reference: null. Expected the format BK-1234."
+FINAL ANSWER:         Invalid booking reference: null. Expected the format BK-1234.. I can't see a status for it, so please check the reference.
+

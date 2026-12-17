@@ -1,0 +1,16 @@
+CUSTOMER ASKED:       What is the status of booking BK-1042?
+TOOLS OFFERED:        findBooking - Look up a booking by its reference number and return its status
+MODEL REQUESTED TOOL: findBooking {"bookingRef":"BK-1042"}
+JAVA TOOL RAN:        findBooking("BK-1042")
+                      returned "CONFIRMED, Calgary to Vancouver, 14 Jan 2027, 2 passengers"
+MODEL GOT RESULT:     findBooking -> "CONFIRMED, Calgary to Vancouver, 14 Jan 2027, 2 passengers"
+FINAL ANSWER:         Your booking is CONFIRMED, Calgary to Vancouver, 14 Jan 2027, 2 passengers.
+
+CUSTOMER ASKED:       What is the status of booking BK-9999?
+TOOLS OFFERED:        findBooking - Look up a booking by its reference number and return its status
+MODEL REQUESTED TOOL: findBooking {"bookingRef":"BK-9999"}
+JAVA TOOL RAN:        findBooking("BK-9999")
+                      returned "No booking found for reference BK-9999"
+MODEL GOT RESULT:     findBooking -> "No booking found for reference BK-9999"
+FINAL ANSWER:         No booking found for reference BK-9999. I can't see a status for it, so please check the reference.
+
