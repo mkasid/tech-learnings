@@ -1,0 +1,62 @@
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+=== RUN A: .content() returns a paragraph ===
+  [stub] call 1, prompt is 135 characters
+  [stub] replies: This looks like a billing problem. The customer was charged twice for one invoice and wants the duplicate refunded today, so I would treat it as fairly urgent.
+Your code gets a String: This looks like a billing problem. The customer was charged twice for one invoice and wants the duplicate refunded today, so I would treat it as fairly urgent.
+Typed fields to branch on: none
+
+=== RUN B: .entity(TicketTriage.class) with validateSchema() ===
+  [stub] call 1, prompt is 1323 characters
+  [stub] replies: {"category": "BILLING", "priority": "high", "tags": ["refund"]}
+  [stub] call 2, prompt is 1436 characters
+  [stub] prompt now contains: Output JSON validation failed because of: string found, integer expected; required property 'summary' not found
+  [stub] replies: {"category": "BILLING", "priority": 4, "summary": "Customer was charged twice for the March invoice and wants the duplicate refunded.", "tags": ["refund", "duplicate-charge"]}
+Typed record: TicketTriage[category=BILLING, priority=4, summary=Customer was charged twice for the March invoice and wants the duplicate refunded., tags=[refund, duplicate-charge]]
+Model calls: 2
+Routing: billing-team (urgent, answer within the hour)
+
+=== RUN C: what BeanOutputConverter adds to the prompt ===
+Your response should be in JSON format.
+Do not include any explanations, only provide a RFC8259 compliant JSON response following this format without deviation.
+Do not include markdown code blocks in your response.
+Remove the ```json markdown from the output.
+Here is the JSON Schema instance your output must adhere to:
+```{
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "type" : "object",
+  "properties" : {
+    "category" : {
+      "type" : "string",
+      "enum" : [ "BILLING", "OUTAGE", "ACCOUNT", "OTHER" ],
+      "description" : "Which team should handle the ticket"
+    },
+    "priority" : {
+      "type" : "integer",
+      "format" : "int32",
+      "description" : "Urgency from 1 (low) to 5 (drop everything)"
+    },
+    "summary" : {
+      "type" : "string",
+      "description" : "One plain sentence a support agent can read in two seconds"
+    },
+    "tags" : {
+      "description" : "Short lowercase keywords",
+      "type" : "array",
+      "items" : {
+        "type" : "string"
+      }
+    }
+  },
+  "required" : [ "category", "priority", "summary", "tags" ],
+  "additionalProperties" : false
+}```
+
+
+=== RUN D: schema-valid reply with priority 99 ===
+  [stub] call 1, prompt is 1323 characters
+  [stub] replies: {"category": "BILLING", "priority": 99, "summary": "Customer was charged twice and wants a refund.", "tags": ["refund"]}
+Typed record: TicketTriage[category=BILLING, priority=99, summary=Customer was charged twice and wants a refund., tags=[refund]]
+Model calls: 1 (the schema check passed)
+Business check: REJECTED, priority 99 is outside 1 to 5. Sent to a person for review.
