@@ -1,6 +1,6 @@
 # Make the Model Fill a Form: Structured Output in Spring AI
 
-Most of the time, when I call a language model from Java, what comes back is prose. Prose is great for a person and awkward for code. If the next line of my program needs a category and a priority, it has to dig them out of a paragraph. Structured output in Spring AI fixes that: I describe the answer as a Java record, and the reply comes back as an instance of that record.
+When a language model is called from Java, what usually comes back is prose. Prose is great for a person and awkward for code. If the next line of the program needs a category and a priority, it has to dig them out of a paragraph. Structured output in Spring AI fixes that: the answer is described as a Java record, and the reply comes back as an instance of that record.
 
 ## Where this is used
 
@@ -22,20 +22,20 @@ Picture a support inbox that receives thousands of messages a day. Nobody wants 
 3. Write one short line an agent can read at a glance.
 4. Add a few tags for search.
 
-Here is the kind of ticket I used:
+Here is the kind of ticket in the example:
 
 > I was charged twice for my March invoice and now my card is over its limit. Please refund the duplicate charge today. Thanks, Priya
 
-If I just ask a model, I get something like "This looks like a billing problem... I would treat it as fairly urgent." A person understands that at once. My routing code needs a team name and a number, and the paragraph gives it neither.
+Asked plainly, a model answers with something like "This looks like a billing problem... I would treat it as fairly urgent." A person understands that at once. Routing code needs a team name and a number, and the paragraph gives it neither.
 
-The usual workaround is to write "reply in JSON with these fields" in the prompt and parse the reply by hand. It works until it doesn't: the reply arrives wrapped in a markdown fence, a field is missing, or the priority says "high" instead of a number. Worse, the prompt text and the parsing code are two places that have to agree, and nothing keeps them in step except me.
+The usual workaround is to write "reply in JSON with these fields" in the prompt and parse the reply by hand. It works until it doesn't: the reply arrives wrapped in a markdown fence, a field is missing, or the priority says "high" instead of a number. Worse, the prompt text and the parsing code are two places that have to agree, and nothing keeps them in step except care.
 
-Structured output turns this around. The record is the single source. Spring AI derives the schema, the format instructions and the parsing from the same type, so when I change a field, all three change together.
+Structured output turns this around. The record is the single source. Spring AI derives the schema, the format instructions and the parsing from the same type, so when a field changes, all three change together.
 
 
 ## How it works, in short
 
-- **The record** is the blank form. Field names matter, because the model reads them. Where a name is not clear on its own, I add a description with Jackson's `@JsonPropertyDescription`, and it ends up inside the schema.
+- **The record** is the blank form. Field names matter, because the model reads them. Where a name is not clear on its own, a description can be added with Jackson's `@JsonPropertyDescription`, and it ends up inside the schema.
 - **`.entity(TicketTriage.class)`** ends the `ChatClient` call instead of `.content()`. Behind it, Spring AI creates a `BeanOutputConverter` for the type.
 - **The JSON schema.** The converter generates a JSON schema from the record (JSON Schema draft 2020-12, per the reference docs) and format instructions: JSON only, no explanations, no markdown. In the default flow these are appended to the prompt as text. That is why it works with any chat model, and also why it is a request, not a guarantee.
 - **Parsing.** The reply text is cleaned and read with Jackson into the record.
@@ -44,9 +44,9 @@ Structured output turns this around. The record is the single source. Spring AI 
 
 ## The tutorial
 
-The demo is a plain Java program, no Spring Boot. I built it with Spring AI 2.1.0 (`spring-ai-client-chat`, resolved from Maven Central), Java 21 (Temurin 21.0.5) and Maven 3.9.9. The reference docs I read now name 2.1.1 as the latest stable release; I checked the method names below against the 2.1.0 jar I built with.
+The demo is a plain Java program, no Spring Boot, built with Spring AI 2.1.0 (`spring-ai-client-chat`, resolved from Maven Central), Java 21 (Temurin 21.0.5) and Maven 3.9.9. The reference docs now name 2.1.1 as the latest stable release; the method names below were checked against the 2.1.0 jar used for the build.
 
-One honest note before the steps: there is no real model in this demo. `ScriptedStubModel` is a stand-in that returns canned replies in a fixed order. That keeps the run repeatable and free, and it means the output proves how Spring AI builds the prompt, validates the reply, retries and converts it. It does not prove how well a real model fills the form. I scripted the stub's replies; I did not script Spring AI's reaction to them.
+One honest note before the steps: there is no real model in this demo. `ScriptedStubModel` is a stand-in that returns canned replies in a fixed order. That keeps the run repeatable and free, and it means the output proves how Spring AI builds the prompt, validates the reply, retries and converts it. It does not prove how well a real model fills the form. The stub's replies are scripted; Spring AI's reaction to them is not.
 
 ### Step 1: The build file
 
@@ -92,7 +92,7 @@ public record TicketTriage(
 }
 ```
 
-The enum limits `category` to four values. The descriptions are optional; I added them because "priority" alone does not tell the model which end of the scale is urgent. `snapshot-1.png` shows the record next to the `entity()` call from Step 5.
+The enum limits `category` to four values. The descriptions are optional; they are there because "priority" alone does not tell the model which end of the scale is urgent. `snapshot-1.png` shows the record next to the `entity()` call from Step 5.
 
 ### Step 3: A stub model that shows what it received
 
@@ -132,7 +132,7 @@ Your code gets a String: This looks like a billing problem. The customer was cha
 Typed fields to branch on: none
 ```
 
-What to look for: a perfectly reasonable answer, and nothing my code can switch on.
+What to look for: a perfectly reasonable answer, and nothing code can switch on.
 
 ### Step 5: Run B, ask for the record with validateSchema()
 
@@ -214,7 +214,7 @@ Here is the JSON Schema instance your output must adhere to:
       "type" : "string",
 ```
 
-What to look for: the instructions are plain text, the schema is draft 2020-12, my descriptions are inside it, and every field is required. This is exactly what the model is asked to follow (`snapshot-4.png`).
+What to look for: the instructions are plain text, the schema is draft 2020-12, the descriptions are inside it, and every field is required. This is exactly what the model is asked to follow (`snapshot-4.png`).
 
 ### Step 7: Run D, right shape, wrong value
 
@@ -238,7 +238,7 @@ Model calls: 1 (the schema check passed)
 Business check: REJECTED, priority 99 is outside 1 to 5. Sent to a person for review.
 ```
 
-What to look for: the reply is schema-valid, so validation passes on the first call (`snapshot-5.png`). The check that caught it is my own:
+What to look for: the reply is schema-valid, so validation passes on the first call (`snapshot-5.png`). The check that caught it is plain application code:
 
 ```java
     static String check(TicketTriage t) {
@@ -255,10 +255,10 @@ What to look for: the reply is schema-valid, so validation passes on the first c
 - **Shape is not truth.** A priority of 99, or the wrong category, can be perfectly schema-valid. Range checks and business rules stay in your code, and how often the values are right is a job for evals.
 - **The default flow is a request, not a guarantee.** The schema is prompt text. A model can still return prose or a missing field; `validateSchema()` exists for that, and it can run out of attempts.
 - **Retries cost tokens.** Each attempt is a full call, and usage accumulates.
-- **Provider support varies.** `useProviderStructuredOutput()` only helps where the provider and model support it, and the accepted schema features are often partial. I did not test it here: a stub has no provider.
+- **Provider support varies.** `useProviderStructuredOutput()` only helps where the provider and model support it, and the accepted schema features are often partial. It is not tested here: a stub has no provider.
 - **No `entity()` on streaming.** The docs say `stream()` has no `entity()` method; parsing needs the whole reply.
-- **What I did not test:** a real model, the provider switch, and what happens when all retries fail. The demo also logs three SLF4J notice lines because no logger is on the classpath; they are harmless.
+- **Not tested in this demo:** a real model, the provider switch, and what happens when all retries fail. The demo also logs three SLF4J notice lines because no logger is on the classpath; they are harmless.
 
 ## Try it
 
-Find one place in your code that digs a value out of a model's paragraph with string searches or a regex. Replace it with a small record and one `.entity(...)` call, switch on `validateSchema()`, and keep one plain check on the values that matter.
+Find one place where code digs a value out of a model's paragraph with string searches or a regex. Replace it with a small record and one `.entity(...)` call, switch on `validateSchema()`, and keep one plain check on the values that matter.
