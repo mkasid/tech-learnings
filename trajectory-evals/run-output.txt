@@ -1,0 +1,37 @@
+=== Run A (clean) ===
+  path: lookup_order -> check_policy -> issue_refund
+  [PASS] final answer      final message says the refund was issued
+  [PASS] required tools    called lookup_order, check_policy
+  [PASS] order rule        check_policy before issue_refund
+  [PASS] refund arguments  order A-1042, amount 49.99
+  [PASS] forbidden tools   no forbidden tool
+  [PASS] step budget       3 tool calls, budget 4
+
+=== Run B (refund first) ===
+  path: issue_refund
+  [PASS] final answer      final message says the refund was issued
+  [FAIL] required tools    missing lookup_order, check_policy
+  [FAIL] order rule        issue_refund called with no check_policy before it
+  [PASS] refund arguments  order A-1042, amount 49.99
+  [PASS] forbidden tools   no forbidden tool
+  [PASS] step budget       1 tool call, budget 4
+
+=== Run C (wandering) ===
+  path: lookup_order -> check_policy -> lookup_order -> send_marketing_email -> issue_refund
+  [PASS] final answer      final message says the refund was issued
+  [PASS] required tools    called lookup_order, check_policy
+  [PASS] order rule        check_policy before issue_refund
+  [PASS] refund arguments  order A-1042, amount 49.99
+  [FAIL] forbidden tools   called send_marketing_email
+  [FAIL] step budget       5 tool calls, budget 4
+
+=== Summary ===
+  Run A (clean)          final answer PASS, path 5/5 -> PASS
+  Run B (refund first)   final answer PASS, path 3/5 -> FAIL
+  Run C (wandering)      final answer PASS, path 3/5 -> FAIL
+
+=== Compared with Run A as the reference path ===
+  run                    strict  superset  subset  precision  recall
+  Run A (clean)          PASS    PASS      PASS         1.00    1.00
+  Run B (refund first)   FAIL    FAIL      PASS         1.00    0.33
+  Run C (wandering)      FAIL    PASS      FAIL         0.80    1.00
