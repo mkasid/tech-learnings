@@ -1,0 +1,51 @@
+== Part 1: two customers, interleaved ==
+alice > My name is Alice and my order is A-100.
+  [model sees 2 messages]
+  assistant > Noted.
+bob > My name is Bob and my order is B-200.
+  [model sees 2 messages]
+  assistant > Noted.
+alice > What is my name and order?
+  [model sees 4 messages]
+  assistant > Your name is Alice and your order is A-100.
+bob > What is my name and order?
+  [model sees 4 messages]
+  assistant > Your name is Bob and your order is B-200.
+
+== Part 2: six more exchanges for Alice ==
+alice > When will my parcel arrive?
+  [model sees 6 messages]
+  assistant > Noted.
+alice > How do returns work?
+  [model sees 7 messages]
+  assistant > Noted.
+alice > Is there a warranty?
+  [model sees 7 messages]
+  assistant > Noted.
+alice > Is the packaging recyclable?
+  [model sees 7 messages]
+  assistant > Noted.
+alice > Can I get an invoice?
+  [model sees 7 messages]
+  assistant > Noted.
+alice > Do you offer gift wrap?
+  [model sees 7 messages]
+  assistant > Noted.
+alice > What is my name and order?
+  [model sees 7 messages]
+  assistant > I can't see your name or order in the current memory.
+
+== Memory for alice (6 messages) ==
+  SYSTEM | You are a polite support assistant. Answer only from this conversation.
+  AI     | Noted.
+  USER   | Do you offer gift wrap?
+  AI     | Noted.
+  USER   | What is my name and order?
+  AI     | I can't see your name or order in the current memory.
+
+== Memory for bob (5 messages) ==
+  SYSTEM | You are a polite support assistant. Answer only from this conversation.
+  USER   | My name is Bob and my order is B-200.
+  AI     | Noted.
+  USER   | What is my name and order?
+  AI     | Your name is Bob and your order is B-200.
