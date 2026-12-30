@@ -1,0 +1,63 @@
+Chat model: gemini-3.5-flash-lite, embedding model: gemini-embedding-2
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+=== SCORES: every chunk, threshold 0.0 (accept all) ===
+Q: How many vacation days do I get each year?
+  0.807  Vacation
+  0.687  Sick leave
+  0.627  Office hours
+  0.617  Expenses
+  0.548  Passwords
+Q: What is the company's share price today?
+  0.550  Office hours
+  0.524  Expenses
+  0.522  Sick leave
+  0.519  Vacation
+  0.480  Passwords
+
+=== RUN A: closed book (no advisor) ===
+Q: How many vacation days do I get each year?
+A: I don't have access to your personal employment information, as I am an AI and don't know who you are or where you work. 
+
+To find out how many vacation days you get, you can check:
+* Your company's employee handbook or intranet.
+* Your offer letter or employment contract.
+* Your HR or personnel department.
+* Your payroll or time-off tracking system (like Workday, ADP, Gusto, etc.).
+
+=== RUN B: open book (QuestionAnswerAdvisor, topK 3, threshold 0.75) ===
+Q: How many vacation days do I get each year?
+A: Based on the provided context, full-time staff get 18 vacation days per calendar year.
+Retrieved documents: 1
+  score 0.807  handbook.md / Vacation
+--- prompt the model received ---
+How many vacation days do I get each year?
+
+Context information is below, surrounded by ---------------------
+
+---------------------
+Full-time staff get 18 vacation days per calendar year. Unused vacation days do not carry over to the next year.
+---------------------
+
+Given the context and provided history information and not prior knowledge,
+reply to the user comment. If the answer is not in the context, inform
+the user that you can't answer the question.
+---------------------------------
+
+=== RUN C: not in the handbook (same advisor) ===
+Q: What is the company's share price today?
+A: I'm sorry, but I can't answer the question because the provided context does not contain any information about the company's share price.
+Retrieved documents: 0
+--- prompt the model received ---
+What is the company's share price today?
+
+Context information is below, surrounded by ---------------------
+
+---------------------
+---------------------
+
+Given the context and provided history information and not prior knowledge,
+reply to the user comment. If the answer is not in the context, inform
+the user that you can't answer the question.
+---------------------------------
