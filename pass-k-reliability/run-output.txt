@@ -1,0 +1,18 @@
+model        gemini-3.5-flash-lite
+temperature  0.7
+trials       n = 8 per task, 6 tasks, 48 calls
+
+per task (passes c of n)
+  refund         8 of 8   ########
+  invoice        7 of 8   #######.
+  business_days  8 of 8   ########
+  extract        8 of 8   ########
+  eligibility    8 of 8   ########
+  ranking        8 of 8   ########
+  overall per-trial pass rate: 47/48 = 97.9%
+
+  k    pass@k   pass^k
+  1      97.9%    97.9%
+  3     100.0%    93.8%
+  5     100.0%    89.6%
+  8     100.0%    83.3%
