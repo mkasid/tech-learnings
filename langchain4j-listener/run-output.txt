@@ -1,0 +1,21 @@
+Model: gemini-3.5-flash-lite   LangChain4j: 1.26.0
+
+== What the listener recorded ==
+call 1   2378 ms  in=22  out=21  finish=STOP
+call 2   1035 ms  in=19  out=79  finish=STOP
+call 3   1858 ms  in=15  out=13  finish=STOP
+call 4    212 ms  error=ModelNotFoundException
+
+== Summary ==
+requests=4  successes=3  failures=1
+input tokens=56  output tokens=113
+slowest call: #1 (2378 ms)
+
+== Application output (what the user sees, not recorded) ==
+  - An electricity meter records only the total energy consumed by a home, not the specific activities that used it.
+  - Here are three things a team might track about a chat assistant:
+    
+    * **User satisfaction (CSAT):** Ratings or feedback scores left by users after interacting with the assistant.
+    * **Intent recognition accuracy:** How often the assistant correctly understands what the user is asking.
+    * **Escalation rate:** The percentage of conversations that need to be handed over to a human support agent.
+  - "Could you please send me the report at your earliest convenience?"
